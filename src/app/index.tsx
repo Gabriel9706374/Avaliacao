@@ -1,120 +1,98 @@
-import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { Alert, Button, Text, TextInput, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import ExemploActivityIndicator from '../exemplos/ExemploActivityIndicator';
-import ExemploButton from '../exemplos/ExemploButton';
-import ExemploFlatList from '../exemplos/ExemploFlatList';
-import ExemploImage from '../exemplos/ExemploImage';
-import ExemploKeyboardAvoidingView from '../exemplos/ExemploKeyboardAvoidingView';
-import ExemploPressable from '../exemplos/ExemploPressable';
-import ExemploScrollView from '../exemplos/ExemploScrollView';
-import ExemploSectionList from '../exemplos/ExemploSectionList';
-import ExemploStatusBar from '../exemplos/ExemploStatusBar';
-import ExemploSwitch from '../exemplos/ExemploSwitch';
-import ExemploText from '../exemplos/ExemploText';
-import ExemploTextInput from '../exemplos/ExemploTextInput';
-import ExemploView from '../exemplos/ExemploView';
-
-// Cada exemplo tem export default e pode ser importado/instanciado isoladamente.
-const EXEMPLOS = [
-  { nome: 'Text', Componente: ExemploText },
-  { nome: 'TextInput', Componente: ExemploTextInput },
-  { nome: 'View', Componente: ExemploView },
-  { nome: 'ScrollView', Componente: ExemploScrollView },
-  { nome: 'Button', Componente: ExemploButton },
-  { nome: 'Pressable', Componente: ExemploPressable },
-  { nome: 'Switch', Componente: ExemploSwitch },
-  { nome: 'Image', Componente: ExemploImage },
-  { nome: 'FlatList', Componente: ExemploFlatList },
-  { nome: 'SectionList', Componente: ExemploSectionList },
-  { nome: 'ActivityIndicator', Componente: ExemploActivityIndicator },
-  { nome: 'StatusBar', Componente: ExemploStatusBar },
-  { nome: 'KeyboardAvoidingView', Componente: ExemploKeyboardAvoidingView },
-];
-
-function Galeria() {
-  const [indice, setIndice] = useState(0);
-  const [alturaCabecalho, setAlturaCabecalho] = useState(0);
-  const insets = useSafeAreaInsets();
-  const { nome, Componente } = EXEMPLOS[indice];
-
-  // return (
-  //   <SafeAreaView style={styles.tela}>
-  //     <View onLayout={evento => setAlturaCabecalho(evento.nativeEvent.layout.height)}>
-  //       <Text style={styles.titulo}>Laboratório de Core Components</Text>
-  //       <Text style={styles.dica}>Deslize o menu e selecione um exemplo.</Text>
-  //       {/* Só o menu rola na horizontal. A área do exemplo é uma View com flex: 1,
-  //           evitando aninhar FlatList/SectionList em ScrollView vertical. */}
-  //       <ScrollView horizontal style={styles.menu} contentContainerStyle={styles.opcoes}>
-  //         {EXEMPLOS.map((exemplo, posicao) => (
-  //           <Pressable
-  //             key={exemplo.nome} accessibilityRole="button"
-  //             accessibilityState={{ selected: posicao === indice }}
-  //             style={[styles.opcao, posicao === indice && styles.ativa]}
-  //             onPress={() => { Keyboard.dismiss(); setIndice(posicao); }}
-  //           >
-  //             <Text style={posicao === indice ? styles.textoAtivo : styles.textoOpcao}>{exemplo.nome}</Text>
-  //           </Pressable>
-  //         ))}
-  //       </ScrollView>
-  //     </View>
-  //     <View style={styles.exemplo}>
-  //       {/* key reinicia o estado ao trocar de exemplo. O de teclado recebe o
-  //           deslocamento do cabeçalho e da área segura, medidos nesta tela.
-  //           Se o navegador adicionar outro cabeçalho, considere sua altura também. */}
-  //       {nome === 'KeyboardAvoidingView' ? (
-  //         <ExemploKeyboardAvoidingView key={nome} keyboardVerticalOffset={alturaCabecalho + insets.top} />
-  //       ) : <Componente key={nome} />}
-  //     </View>
-  //   </SafeAreaView>
-  // ); {/*<SafeAreaProvider><Galeria /></SafeAreaProvider>;*/}
-}
-
-
+import { Alert, Button, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
 
 export default function Index() {
-  const [quantidade, setQuantidade] = useState(0);
-  const [titulo, setTitulo] = useState<string>('');
-  const router = useRouter();
+  const [nome, setNome] = useState('');
+  const [email, setEmail] = useState('');
+  const [senha, setSenha] = useState('');
+  const [confirmarSenha, setConfirmarSenha] = useState('');
+  const [ativado, setAtivado] = useState<boolean>(false);
 
-function Somar(){
-  setQuantidade(anterior => anterior + 1);
-}
-
-function Diminuir(){
-  setQuantidade(anterior => anterior - 1);
-
-  if(quantidade==0){
-    setQuantidade(0);
+  function Cadastro(){
+    if(nome == '' || email == '' || senha == '' || confirmarSenha == '' || confirmarSenha != senha){
+      Alert.alert('Não preenchido ou senha não indenticas');
+    }else{
+      Alert.alert('Cadastrado com sucesso')
+    }
   }
-}
 
-function Confirmar(){
-  if(titulo == ''){
-    Alert.alert('Sem Título')
-  }else{
-  Alert.alert('Título: ' + titulo + ' Quantidade: ' + quantidade);
-  }
-}
+  // const router = useRouter();
 
-  // Em um projeto que já tenha SafeAreaProvider no layout raiz, reutilize-o.
+  // function navegarExercicios(){
+  //   router.navigate('/exercicios')
+  // }
+
+  // function navegarExemplos(){
+  //   router.navigate('/exemplos')
+  // }
+
   return (
+    // <View style={styles.tela}>
+    //   <View>
+    //     <Text style={styles.titulo}>Aplicativo da Aula de Dispositivos Móveis</Text>
+    //   </View>
+    //   <View style={styles.corpo}>
+    //     <Pressable
+    //       onPress={navegarExercicios}>
+    //       <View style={styles.botao}>
+    //         <Text style={styles.texto_botao}>Exercícios</Text>
+    //       </View>
+    //     </Pressable>
+
+    //     <Pressable
+    //       onPress={navegarExemplos}>
+    //       <View style={styles.botao}>
+    //         <Text style={styles.texto_botao}>Exemplos</Text>
+    //       </View>
+    //     </Pressable>
+    //   </View>
+    // </View>
+
     <View>
-      <Text>Título: </Text>
-      <TextInput value={titulo} onChangeText={setTitulo}></TextInput>
-      <Text>Quantidade Atual: {quantidade}</Text>
-      <Button onPress={Somar}
-      title='Entrou'/>
-      <Button onPress={Diminuir}
-      title='Saiu'/>
-      <Text></Text>
-      <Button onPress={Confirmar}
-      title='Confirmar'/>
-      <Text></Text>
-      <Text></Text>
-      <Button onPress={() => router.push('/tela2')}
-      title='Segunda Tela'/>
+      <Text style={styles.titulo}>Nome:</Text>
+      <TextInput style={styles.campo_texto} value={nome} onChangeText={setNome}/>
+      <Text style={styles.titulo}>E-Mail:</Text>
+      <TextInput style={styles.campo_texto} autoComplete='email' keyboardType='email-address' value={email} onChangeText={setEmail}/>
+      <Text style={styles.titulo}>Senha:</Text>
+      <TextInput style={styles.campo_texto} secureTextEntry={!ativado} value={senha} onChangeText={setSenha}/>
+      <Text style={styles.titulo}>Confirmar Senha:</Text>
+      <TextInput style={styles.campo_texto} secureTextEntry={!ativado} value={confirmarSenha} onChangeText={setConfirmarSenha}/>
+      <Text>Mostrar senha:</Text>
+      <Switch value={ativado} onValueChange={(selecionado) => setAtivado(selecionado)}/>
+      <Button title='Cadastrar' onPress={Cadastro} disabled={senha.length < 6}/>
     </View>
-);
+  );
 }
+
+const styles = StyleSheet.create({
+  tela: { 
+    flex: 1, 
+    backgroundColor: '#f8fafc' 
+  },
+  titulo: { 
+    fontSize: 22, 
+    fontWeight: 'bold', 
+    color: '#172554', 
+    paddingHorizontal: 16, 
+    paddingTop: 12 
+  },
+  corpo: {
+    flex: 1,
+    borderTopWidth: 1,
+    borderTopColor: '#cbd5e1',
+    justifyContent: 'center',
+    alignItems: 'center'
+  },
+  botao: {
+    backgroundColor: 'blue',
+    paddingHorizontal: 15,
+    paddingVertical: 5,
+    borderRadius: 5,
+    marginVertical: 5
+  },
+  texto_botao: {
+    color: 'white',
+    fontSize: 20
+  },
+  campo_texto:{ borderWidth: 2, borderColor: '#727272', borderRadius: 5 }
+})
