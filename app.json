@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "aula_banco_mobile",
-    "slug": "aula_banco_mobile",
+    "name": "aula_programacao_mobile",
+    "slug": "aula_programacao_mobile",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "aulabancomobile",
+    "scheme": "aulaprogramacaomobile",
     "userInterfaceStyle": "automatic",
     "ios": {
       "icon": "./assets/expo.icon"
